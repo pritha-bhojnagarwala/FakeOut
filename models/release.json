@@ -1,0 +1,10 @@
+{
+  "format": "fakeout_inference_bundle_v1",
+  "model_id": "experiments_v5",
+  "sha256": "2c0a663d2e891110c216cb369aa476ba42df4e8dc9d36ecd95ac94394f0ebb66",
+  "size": 262881995,
+  "uncompressed_size": 284487724,
+  "file_count": 34,
+  "manifest_sha256": "ac1377e7f72716e7587df6cfd25a5bc1c73c8d2e04e1d693fa773e1f22e31393",
+  "url": "https://github.com/pritha-bhojnagarwala/FakeOut/releases/download/models-v1/fakeout-models-v1.zip"
+}

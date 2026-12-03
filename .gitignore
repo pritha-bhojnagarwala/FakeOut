@@ -4,3 +4,37 @@ __pycache__/
 data/
 .pytest_cache/
 runs/
+.venv-mac/
+
+# Local archives and trained artifacts; retain small detector assets/provenance.
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Secrets and machine-specific historical handoff material.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+docs/archive/handoff/
+
+# Keep only the vendored runtime and notices, not upstream datasets or Git history.
+third_party/lipreading/*
+!third_party/lipreading/LICENSE
+!third_party/lipreading/README.md
+!third_party/lipreading/lipreading/
+
+# One audited inference-only archive is intentionally published through Git LFS.
+!release-assets/
+!release-assets/fakeout-models-v1.zip
+
+# Historical diagnostics tied to private attachment paths; not used by the app.
+validation/

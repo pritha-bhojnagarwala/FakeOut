@@ -1,0 +1,122 @@
+{
+  "status": "functional_checks_passed_not_an_accuracy_benchmark",
+  "functional_checks_passed": 15,
+  "automated_suite": {
+    "passed": 28,
+    "failed": 0
+  },
+  "checkpoint_sha256": "b2cc025aab7a95e5e73f1fa67d9a12d6e6388e663ce36e3c2b8597bf18c16bbf",
+  "checks": [
+    {
+      "name": "training_original",
+      "status": "passed"
+    },
+    {
+      "name": "training_manipulated",
+      "status": "passed"
+    },
+    {
+      "name": "training_to_video_score_consistency",
+      "status": "passed"
+    },
+    {
+      "name": "two_speakers",
+      "status": "passed"
+    },
+    {
+      "name": "multiple_face_policy",
+      "status": "passed"
+    },
+    {
+      "name": "face_hands",
+      "status": "passed"
+    },
+    {
+      "name": "hands_only_sections",
+      "status": "passed"
+    },
+    {
+      "name": "no_faces",
+      "status": "passed"
+    },
+    {
+      "name": "insufficient_evidence",
+      "status": "passed"
+    },
+    {
+      "name": "corrupted_video",
+      "status": "passed"
+    },
+    {
+      "name": "missing_video",
+      "status": "passed"
+    },
+    {
+      "name": "invalid_sampling_interval",
+      "status": "passed"
+    },
+    {
+      "name": "invalid_evidence_requirement",
+      "status": "passed"
+    },
+    {
+      "name": "output_overwrite_protection",
+      "status": "passed"
+    },
+    {
+      "name": "checkpoint_unchanged",
+      "status": "passed"
+    }
+  ],
+  "videos": {
+    "training_original": {
+      "sampled_frames": 12,
+      "valid_frames": 12,
+      "score": 0.010637890576617792,
+      "prediction": "inconclusive",
+      "provisional_threshold_label": "authentic"
+    },
+    "training_manipulated": {
+      "sampled_frames": 12,
+      "valid_frames": 12,
+      "score": 0.9878422965606054,
+      "prediction": "inconclusive",
+      "provisional_threshold_label": "manipulated"
+    },
+    "two_speakers": {
+      "sampled_frames": 15,
+      "valid_frames": 15,
+      "score": 0.5519704019029935,
+      "prediction": "inconclusive",
+      "provisional_threshold_label": "manipulated"
+    },
+    "face_hands": {
+      "sampled_frames": 14,
+      "valid_frames": 5,
+      "score": 0.5317803710699082,
+      "prediction": "inconclusive",
+      "provisional_threshold_label": "manipulated"
+    },
+    "no_faces": {
+      "sampled_frames": 3,
+      "valid_frames": 0,
+      "score": null,
+      "prediction": "inconclusive",
+      "provisional_threshold_label": null
+    },
+    "insufficient_evidence": {
+      "sampled_frames": 1,
+      "valid_frames": 1,
+      "score": 0.3929956257343292,
+      "prediction": "inconclusive",
+      "provisional_threshold_label": null
+    }
+  },
+  "limitations": [
+    "Original/manipulated FF++ videos were training inputs, not held-out tests.",
+    "The other supplied clips have no independently verified manipulation labels; no accuracy is computed.",
+    "One related training source group cannot establish generalization.",
+    "Only largest-face sampled crops are classified; no tracking or all-face aggregation is implemented.",
+    "FF++ EU2 remains blocked by the current runtime network allowlist."
+  ]
+}

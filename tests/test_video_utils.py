@@ -28,6 +28,33 @@ def test_sampler_preserves_source_indices_and_timestamps(blank_video):
     assert len(vu.extract_frames(blank_video)) == 3
 
 
+def test_sampled_pixels_match_sequential_read_for_varying_frames(tmp_path):
+    path = tmp_path / 'varying.avi'
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*'MJPG'), 7, (64, 64))
+    assert writer.isOpened()
+    try:
+        for i in range(24):
+            writer.write(np.full((64, 64, 3), (i * 9, i * 5, i * 3), dtype=np.uint8))
+    finally:
+        writer.release()
+    cap = cv2.VideoCapture(str(path))
+    expected, index = [], 0
+    try:
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                break
+            if index / 7 >= len(expected) * .6:
+                expected.append((index, frame))
+            index += 1
+    finally:
+        cap.release()
+    actual = list(vu.iter_sampled_frames(path, .6))
+    assert [r[0] for r in actual] == [r[0] for r in expected]
+    for (_, _, frame), (_, original) in zip(actual, expected, strict=True):
+        np.testing.assert_array_equal(frame, original)
+
+
 @pytest.mark.parametrize("interval", [0, -1, float("nan"), float("inf")])
 def test_invalid_sampling_interval(interval):
     with pytest.raises(ValueError, match="interval"):
@@ -124,3 +151,22 @@ def test_missing_model_and_video(tmp_path):
         vu.create_yunet_detector(tmp_path / "missing.onnx")
     with pytest.raises(ValueError, match="Could not open video"):
         vu.get_video_info(tmp_path / "missing.mp4")
+
+
+def test_detection_resize_maps_boxes_and_landmarks_to_source_coordinates():
+    class Detector:
+        def setInputSize(self, size):
+            assert size == (40, 24)
+
+        def detect(self, image):
+            assert image.shape[:2] == (24, 40)
+            return 1, np.array([[1, 2, 3, 4, *([5, 6] * 5), .95]], dtype=np.float32)
+
+    result = vu.detect_faces_yunet(np.zeros((61, 101, 3), dtype=np.uint8), Detector(), 40)
+    np.testing.assert_allclose(result[0]['bbox_xywh'], [101/40, 2*61/24, 3*101/40, 4*61/24])
+    np.testing.assert_allclose(result[0]['landmarks_xy'], [[5*101/40, 6*61/24]]*5)
+
+
+def test_detection_rejects_invalid_resize_limit():
+    with pytest.raises(ValueError, match='at least 32'):
+        vu.detect_faces_yunet(np.zeros((64,64,3), dtype=np.uint8), FixedDetector(), 0)

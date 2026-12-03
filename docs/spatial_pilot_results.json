@@ -1,0 +1,151 @@
+{
+  "experiment_id": "spatial_pilot_v2",
+  "status": "training_only_not_validated",
+  "dataset": {
+    "authentic_videos": 1,
+    "manipulated_videos": 1,
+    "related_source_groups": 1,
+    "primary_face_training_crops": 24,
+    "validation_crops": null,
+    "test_crops": null
+  },
+  "architecture": "ImageNet ResNet18 frozen encoder + trainable binary linear head",
+  "config": {
+    "seed": 42,
+    "device": "cpu",
+    "threads": 2,
+    "epochs": 60,
+    "batch_size": 16,
+    "learning_rate": 0.01,
+    "weight_decay": 0.0001,
+    "positive_class_weight": 1.0,
+    "manifest_sha256": "40f9dd87d8c23df9b9f93a0a1275800694cf7f8bb7ff945a94d47d9aeb5555d3",
+    "pretrained_weights": "torchvision ResNet18 IMAGENET1K_V1",
+    "frozen_encoder": true,
+    "augmentation": "none",
+    "trainable_parameters": 513,
+    "total_parameters": 11177025,
+    "pretrained_weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "input_size": 224,
+    "score_calibration": "uncalibrated",
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "numpy": "2.4.6"
+    }
+  },
+  "sanity_checks": {
+    "passed": true,
+    "steps": 11,
+    "training_samples": 4,
+    "initial_bce": 0.7705522775650024,
+    "final_bce": 0.028514837846159935,
+    "training_accuracy": 1.0,
+    "finite_gradients": true,
+    "optimizer_changed_weights": true,
+    "interpretation": "Implementation sanity check only: fitting four training crops does not measure generalization.",
+    "forward_pass_shape": [
+      16
+    ]
+  },
+  "first_epoch_training_bce": 0.7620403170585632,
+  "last_epoch_training_bce": 0.01148595567792654,
+  "training_metrics_only": {
+    "crop_level": {
+      "status": "computed",
+      "count": 24,
+      "threshold": 0.5,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix_true_rows_predicted_columns_0_1": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "roc_auc": 1.0
+    },
+    "video_level": {
+      "status": "computed",
+      "count": 2,
+      "threshold": 0.5,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix_true_rows_predicted_columns_0_1": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "roc_auc": 1.0
+    },
+    "videos": [
+      {
+        "video_id": "Deepfakes:585_599",
+        "label": 1,
+        "score": 0.9878422965606054,
+        "crops": 12
+      },
+      {
+        "video_id": "youtube:585",
+        "label": 0,
+        "score": 0.010637890663929284,
+        "crops": 12
+      }
+    ],
+    "unavailable_videos": [],
+    "note": "Crop observations are correlated within a video. Scores are uncalibrated. Videos with no usable crops are unavailable, not classified."
+  },
+  "validation": {
+    "status": "unavailable",
+    "reason": "Training-only pilot; no independent source groups available."
+  },
+  "test": {
+    "status": "unavailable",
+    "reason": "Training-only pilot; no independent source groups available."
+  },
+  "verification": {
+    "source_run": "spatial_pilot_v2",
+    "training_only": true,
+    "repeat_training_identical_parameters_and_history": true,
+    "face_hands_valid_frames": 5,
+    "no_face_sample_scores_absent": true,
+    "checkpoint_sha256": "b2cc025aab7a95e5e73f1fa67d9a12d6e6388e663ce36e3c2b8597bf18c16bbf"
+  },
+  "automated_tests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "checkpoint_location": "runs/spatial_pilot_v2/pilot.pt (ignored by Git)",
+  "larger_training_blocker": "FF++ EU2 domain kaldir.vc.in.tum.de is blocked in current runtime; requirement saved to environment draft.",
+  "limitations": [
+    "This is a frozen-pretrained-encoder spatial baseline, not four-branch detection.",
+    "Face scores and mean video scores are uncalibrated.",
+    "Largest-face training assumes the manipulated subject is the primary face.",
+    "A single related video pair cannot establish generalization."
+  ]
+}

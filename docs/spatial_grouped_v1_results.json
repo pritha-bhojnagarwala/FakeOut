@@ -1,0 +1,310 @@
+{
+  "experiment_id": "spatial_grouped_v1",
+  "status": "completed_small_custom_held_out_evaluation",
+  "selected_epoch": 33,
+  "selection": "lowest validation BCE",
+  "config": {
+    "seed": 42,
+    "device": "cpu",
+    "threads": 2,
+    "epochs": 60,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "positive_class_weight": 1.0,
+    "manifest_sha256": "638358eca2d9812c731c953c37c36f42b2e29a63541789dcdd2681163dda34b0",
+    "pretrained_weights": "torchvision ResNet18 IMAGENET1K_V1",
+    "frozen_encoder": true,
+    "augmentation": "none",
+    "trainable_parameters": 513,
+    "total_parameters": 11177025,
+    "pretrained_weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "input_size": 224,
+    "score_calibration": "uncalibrated",
+    "split_counts": {
+      "train": {
+        "videos": 96,
+        "source_groups": 24,
+        "crops": 1664,
+        "class_crop_counts": {
+          "0": 832,
+          "1": 832
+        }
+      },
+      "val": {
+        "videos": 32,
+        "source_groups": 8,
+        "crops": 644,
+        "class_crop_counts": {
+          "0": 322,
+          "1": 322
+        }
+      },
+      "test": {
+        "videos": 32,
+        "source_groups": 8,
+        "crops": 554,
+        "class_crop_counts": {
+          "0": 277,
+          "1": 277
+        }
+      }
+    },
+    "source_sha256": {
+      "train_spatial.py": "c0bd4f00eb1ce1300590388477abe5d9755efcbf015d001283c531f2d112fdf2",
+      "spatial.py": "05bce1853c790cc21de23e96e94084b85d89f1885b531b998d5c8e05347fcc45",
+      "spatial_data.py": "2d4346e30e78ee8b3b4c5b46871770cb10fa7721ccae3530543cc52439f3e001",
+      "video_utils.py": "2cdec8b1e2ddab15e1d135082044bea364d3248960d5910647a9a9776414f1bc"
+    },
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "numpy": "2.4.6"
+    }
+  },
+  "metrics": {
+    "train": {
+      "crop_level": {
+        "status": "computed",
+        "count": 1664,
+        "threshold": 0.5,
+        "accuracy": 0.890625,
+        "precision": 0.8744239631336406,
+        "recall": 0.9122596153846154,
+        "f1": 0.8929411764705882,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            723,
+            109
+          ],
+          [
+            73,
+            759
+          ]
+        ],
+        "roc_auc": 0.9596416766826923
+      },
+      "video_level": {
+        "status": "computed",
+        "count": 96,
+        "threshold": 0.5,
+        "accuracy": 0.96875,
+        "precision": 0.9411764705882353,
+        "recall": 1.0,
+        "f1": 0.9696969696969697,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            45,
+            3
+          ],
+          [
+            0,
+            48
+          ]
+        ],
+        "roc_auc": 0.9930555555555556
+      },
+      "unavailable_videos": []
+    },
+    "val": {
+      "crop_level": {
+        "status": "computed",
+        "count": 644,
+        "threshold": 0.5,
+        "accuracy": 0.7391304347826086,
+        "precision": 0.7421383647798742,
+        "recall": 0.7329192546583851,
+        "f1": 0.7375,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            240,
+            82
+          ],
+          [
+            86,
+            236
+          ]
+        ],
+        "roc_auc": 0.8312661548551368
+      },
+      "video_level": {
+        "status": "computed",
+        "count": 32,
+        "threshold": 0.5,
+        "accuracy": 0.84375,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            13,
+            3
+          ],
+          [
+            2,
+            14
+          ]
+        ],
+        "roc_auc": 0.91796875
+      },
+      "unavailable_videos": []
+    },
+    "test": {
+      "crop_level": {
+        "status": "computed",
+        "count": 554,
+        "threshold": 0.5,
+        "accuracy": 0.7906137184115524,
+        "precision": 0.7864768683274022,
+        "recall": 0.7978339350180506,
+        "f1": 0.7921146953405018,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            217,
+            60
+          ],
+          [
+            56,
+            221
+          ]
+        ],
+        "roc_auc": 0.8684591223657288
+      },
+      "video_level": {
+        "status": "computed",
+        "count": 32,
+        "threshold": 0.5,
+        "accuracy": 0.8125,
+        "precision": 0.8125,
+        "recall": 0.8125,
+        "f1": 0.8125,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            13,
+            3
+          ],
+          [
+            3,
+            13
+          ]
+        ],
+        "roc_auc": 0.91796875
+      },
+      "unavailable_videos": []
+    }
+  },
+  "uncertainty": {
+    "accuracy": [
+      0.75,
+      0.90625
+    ],
+    "roc_auc": [
+      0.859375,
+      0.9765625
+    ],
+    "resamples": 2000,
+    "clusters": 8,
+    "seed": 42,
+    "note": "Resample complete source groups; approximate uncertainty for this small selected subset, not the official FF++ population."
+  },
+  "test_errors": [
+    {
+      "video_id": "Deepfakes:050_059",
+      "label": 1,
+      "score": 0.2876853445036845,
+      "crops": 22,
+      "group_id": "source_050_059",
+      "error_type": "false_negative"
+    },
+    {
+      "video_id": "Deepfakes:175_159",
+      "label": 1,
+      "score": 0.3946173847431228,
+      "crops": 21,
+      "group_id": "source_159_175",
+      "error_type": "false_negative"
+    },
+    {
+      "video_id": "Deepfakes:487_477",
+      "label": 1,
+      "score": 0.46991791102019226,
+      "crops": 11,
+      "group_id": "source_477_487",
+      "error_type": "false_negative"
+    },
+    {
+      "video_id": "youtube:189",
+      "label": 0,
+      "score": 0.5122464952014741,
+      "crops": 21,
+      "group_id": "source_189_200",
+      "error_type": "false_positive"
+    },
+    {
+      "video_id": "youtube:464",
+      "label": 0,
+      "score": 0.5554706169401898,
+      "crops": 17,
+      "group_id": "source_463_464",
+      "error_type": "false_positive"
+    },
+    {
+      "video_id": "youtube:760",
+      "label": 0,
+      "score": 0.6696209013462067,
+      "crops": 11,
+      "group_id": "source_611_760",
+      "error_type": "false_positive"
+    }
+  ],
+  "checkpoint_sha256": "af59260f72fdcb47d53e87d9a4e2e560e6b37f70f88f21340c2da012088325c2",
+  "verification": {
+    "passed": true,
+    "tests": [
+      {
+        "video_id": "youtube:050",
+        "direct_score": 0.11465862173248421,
+        "reference_score": 0.11465863163836977,
+        "prediction": "authentic",
+        "passed": true
+      },
+      {
+        "video_id": "Deepfakes:050_059",
+        "direct_score": 0.2876853695647283,
+        "reference_score": 0.2876853445036845,
+        "prediction": "authentic",
+        "passed": true
+      },
+      {
+        "test": "no_face_video",
+        "passed": true,
+        "prediction": "inconclusive",
+        "score": null
+      }
+    ],
+    "automated_suite_passed": 32
+  },
+  "automated_tests": {
+    "passed": 32,
+    "failed": 0
+  },
+  "limitations": [
+    "This is a frozen-pretrained-encoder spatial baseline, not four-branch detection.",
+    "Face scores and mean video scores are uncalibrated.",
+    "Largest-face training assumes the manipulated subject is the primary face.",
+    "This small Deepfakes/c23 subset uses a custom source-group split, not the official FF++ benchmark split.",
+    "Source groups are separated; identity-disjointness across different source IDs has not been established."
+  ]
+}

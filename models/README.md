@@ -16,3 +16,20 @@ Large training checkpoints and datasets are not included.
 
 Reference: Wu, Wei; Peng, Hanyang; Yu, Shiqi. "Yunet: A tiny millisecond-level
 face detector." Machine Intelligence Research 20(5), 656–665 (2023).
+
+## Face Landmarker
+
+Motion uses Google MediaPipe Face Landmarker with 478 landmarks and facial
+transformation matrices. The model is stored in face_landmarker.task. Its SHA256
+is recorded in runs/motion_v2/config.json.
+
+Official model source
+https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task
+
+## Lip–audio timing head
+
+The local demo loads runs/lip_audio_heads_v1/model.json and classifier.joblib.
+These are trained locally on LAV-DF genuine speech with controlled audio offsets.
+Model metadata checks the extractor, inference module, landmark model and weight
+hashes. See docs/lip_audio.md for development results and limitations. This is
+a separate timing check, not part of the nine-head visual motion aggregate.

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FakeOut · Video analysis</title>
+<style>
+:root{color-scheme:dark;font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:#181818;color:#f4f2ef}*{box-sizing:border-box}body{margin:0}main{max-width:1240px;margin:auto;padding:26px 28px 50px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.brand{font-size:28px;font-weight:700;display:flex;align-items:center;gap:12px}.face-icon{width:31px;height:31px}.badge{font-size:12px;background:#2a2a2a;color:#d8d5cf;padding:7px 13px;border-radius:20px}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.file-label,button,.download{border:0;border-radius:9px;padding:11px 17px;background:#e4a347;color:#20180d;font:inherit;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block}.file-label{background:#30302f;color:#f0ede7}input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}button:disabled{opacity:.4;cursor:wait}button:focus-visible,a:focus-visible,label:focus-visible,summary:focus-visible{outline:2px solid #f6c57e;outline-offset:4px}.muted{color:#aaa8a3;font-size:13px}#message{margin:10px 0 20px;color:#b9b6af;min-height:23px}#message.error{color:#f29e8a}.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:18px}.panel{background:#111;border:1px solid #20201f;border-radius:19px;padding:18px}video{display:block;width:100%;height:350px;background:#0b0b0b;border-radius:15px;object-fit:contain}.video-placeholder{height:350px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px dashed #383632;border-radius:15px;color:#a9a69f;text-align:center;padding:25px}.video-placeholder svg{width:46px;height:46px;margin-bottom:18px;color:#d6a255}.caption{display:flex;justify-content:space-between;gap:16px;margin-top:13px;color:#b1aea8;font-size:13px}.assessment{min-height:410px;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px}.assessment-inner{max-width:370px}.eyebrow{font-size:13px;letter-spacing:.8px;color:#aaa7a0;margin-bottom:18px}.outcome-icon{width:53px;height:53px;border:1px solid #55514b;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:19px}h1{font-size:36px;line-height:1.15;letter-spacing:-1px;margin:0 0 19px;font-weight:650}.description{color:#bab7af;margin:0 auto 20px;max-width:330px;font-size:15px}.status-pill{padding:7px 14px;background:#27251f;border-radius:30px;font-size:12px;color:#c9b992;display:inline-block}.assessment.authentic .outcome-icon{border-color:#496b58;color:#a4cbb0;background:#18251d}.assessment.authentic .status-pill{background:#18251d;color:#a4cbb0}.assessment.manipulated .outcome-icon{border-color:#89602c;color:#f3b463;background:#322312}.assessment.manipulated .status-pill{background:#322312;color:#f3b463}h2{font-size:20px;font-weight:550;margin:29px 0 7px}.timeline{margin-top:25px}.chart-wrap{background:#141414;border:1px solid #282724;border-radius:14px;padding:15px 15px 10px;overflow:hidden}#chart{display:block;width:100%;height:210px;overflow:visible}.chart-labels{display:flex;justify-content:space-between;gap:15px;color:#aaa79f;font-size:13px}.samples{display:flex;gap:7px;overflow-x:auto;margin-top:13px;padding:3px 0 10px}.sample{padding:7px 10px;background:#242321;border:1px solid #3a3630;color:#bbb6ac;font-size:11px;white-space:nowrap}.sample.high{background:#352818;border-color:#795628;color:#edb76b}.sample.no-face{border-style:dashed;color:#85827c;background:#1d1d1c}.sample.active{outline:2px solid #d9a149;outline-offset:0}.evidence{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:16px}.evidence-card{border:1px solid #33312d;border-radius:12px;padding:18px;background:#181817}.evidence-card .name{color:#b7b2a9;font-size:13px}.evidence-card .value{font-size:22px;font-weight:550;margin:13px 0 15px}.evidence-card .rule{height:5px;border-radius:5px;background:#30302e}.evidence-card.available .rule{background:#bd8a42}.evidence-card.unavailable{opacity:.55}.evidence-description{font-size:12px;color:#99958d}.bottom{display:flex;align-items:center;gap:20px;justify-content:space-between;margin-top:25px;padding-top:23px;border-top:1px solid #34312d}.download{background:#292724;color:#e5d5bc;border:1px solid #514536;font-size:13px}details{margin-top:25px;color:#a7a297;font-size:12px}summary{cursor:pointer;color:#b8b0a1}.facts{display:flex;gap:25px;flex-wrap:wrap;margin:17px 0}.facts b{display:block;color:#d4cfc5;font-size:15px}.technical{word-break:break-word;padding:16px;background:#131312;border:1px solid #2d2a25;border-radius:10px;margin-top:12px}footer{color:#77756e;font-size:12px;margin-top:30px}[hidden]{display:none!important}@media(max-width:760px){main{padding:20px 16px}.hero{grid-template-columns:1fr}.assessment{min-height:290px}video,.video-placeholder{height:280px}.evidence{grid-template-columns:1fr 1fr}h1{font-size:30px}.bottom{align-items:flex-start;flex-direction:column}.badge{font-size:11px}.brand{font-size:24px}#chart{height:170px}}
+
+.model-score{margin:1rem 0 .6rem;color:#f5b352;font-weight:650}
+.scrubber-scroll{overflow-x:auto;margin-top:1rem;padding-bottom:.65rem}
+.scrubber-track{position:relative;min-width:100%;height:2rem;background:#25231f;border-radius:.4rem}
+.scrubber-highlights{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.scrubber-highlight{position:absolute;top:0;bottom:0;width:3px;background:#e7a849;transform:translateX(-50%)}
+.scrubber-track input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;background:transparent;cursor:ew-resize}
+.scrubber-track input::-webkit-slider-thumb{appearance:none;width:12px;height:2rem;background:#f8f0e1;border-radius:3px}
+.scrubber-track input::-moz-range-thumb{width:12px;height:2rem;background:#f8f0e1;border:0;border-radius:3px}
+#recheck-video{margin-top:24px;margin-bottom:16px}
+.video-stage{position:relative;height:350px;border-radius:15px;overflow:hidden;background:#0b0b0b}.video-stage video{height:100%;border-radius:0}.video-stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.video-stage:fullscreen{height:100vh;width:100vw;border-radius:0}.video-expand{position:absolute;right:10px;top:10px;font-size:11px;padding:6px 10px;background:#181818cc;color:#eee;border:1px solid #ffffff30;z-index:2}.motion-controls{margin-top:18px;padding-top:15px;border-top:1px solid #302e29}.motion-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.motion-switch{display:flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}.motion-switch input{accent-color:#e4a347;width:16px;height:16px}.motion-toolbar select{min-width:0;max-width:100%;flex:1;padding:8px 9px;background:#242320;color:#e7e2d9;border:1px solid #49443a;border-radius:7px;font:inherit;font-size:12px}.motion-nav{display:flex;gap:6px}.motion-nav button{padding:7px 10px;font-size:12px;background:#30271d;color:#edc487;border:1px solid #645033}.motion-nav button:disabled{opacity:.35;cursor:default}.motion-now{font-size:13px;color:#edc487;min-height:20px;margin:12px 0 6px}.motion-help{font-size:11px;color:#99958c;margin:0}.heat-key{display:inline-block;width:25px;height:7px;border-radius:5px;background:linear-gradient(90deg,#efc348,#ef6935);margin-right:6px;vertical-align:middle}@media(max-width:760px){.video-stage{height:280px}.motion-toolbar{gap:9px}.motion-toolbar select{flex-basis:45%}.motion-switch{font-size:12px}.motion-now{font-size:12px}}
+
+.motion-score-summary{margin-top:22px}.motion-score-summary summary{font-size:16px;color:#e5dfd4}.motion-score-summary .score-note{font-size:12px;color:#9f9a90;margin:8px 0 12px}.motion-scores{width:100%;border-collapse:collapse;font-size:13px}.motion-scores th{text-align:left;font-size:11px;color:#969085;font-weight:500;padding:8px 10px;border-bottom:1px solid #38332d}.motion-scores td{padding:9px 10px;border-bottom:1px solid #2d2a25;color:#c6c0b6}.motion-scores th:nth-child(2),.motion-scores td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}.motion-scores td:last-child{text-align:right;font-size:11px;color:#959087}.motion-scores tr.flagged td{color:#edbe78}.timeline-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:11px;color:#aaa398;margin:10px 0}.timeline-legend i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}.timeline-legend .spatial-key{background:#dfa347}.timeline-legend .motion-key{background:#b6a0ef}.motion-flag{cursor:pointer}.motion-flag:hover,.motion-flag:focus{fill:#d9c7ff;outline:1px solid #eee}.motion-range{position:absolute;bottom:0;height:7px;background:#b6a0ef;opacity:.85;pointer-events:none}.timeline-reasons{padding:11px 14px;background:#201e24;border-left:3px solid #b6a0ef;border-radius:0 7px 7px 0;color:#c7bce0;font-size:13px;margin-top:10px}.timeline-reasons p{margin:3px 0}.timeline-reasons .reason-label{font-weight:600;color:#e0d7ed;margin-right:7px}@media(max-width:480px){.motion-scores td,.motion-scores th{padding:8px 5px}.motion-scores{font-size:12px}}
+.check-times{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start}.check-time{padding:4px 8px;font-size:12px;font-variant-numeric:tabular-nums;background:#30271d;color:#edc487;border:1px solid #665037;border-radius:5px;white-space:nowrap}.check-time:hover{background:#49351e}.more-times{margin:0;font-size:11px}.more-times summary{padding:4px 6px;color:#bfb5a4;font-size:11px}.more-times .check-times{margin-top:6px}.motion-scores th:nth-child(3),.motion-scores td:nth-child(3){text-align:right;white-space:nowrap;font-size:11px}.motion-scores th:last-child,.motion-scores td:last-child{width:35%;text-align:left;padding-left:18px}.motion-review-note{font-size:12px;color:#e3bc81;margin:12px 0 0}.motion-scores td:last-child .no-moments{font-size:11px;color:#9a9387}@media(max-width:480px){.motion-scores th:last-child,.motion-scores td:last-child{padding-left:6px;width:30%}.check-time{padding:4px 6px;font-size:11px}.motion-scores td:nth-child(3){white-space:normal}}
+.hero > .panel{min-width:0}.video-stage{min-width:0}
+</style></head><body><main>
+<header><div class="brand"><svg class="face-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M10 3H6a3 3 0 0 0-3 3v4M22 3h4a3 3 0 0 1 3 3v4M3 22v4a3 3 0 0 0 3 3h4M29 22v4a3 3 0 0 1-3 3h-4M11 13h1m8 0h1M10 20q6 7 12 0"/></svg>FakeOut</div><span class="badge">Video analysis</span></header>
+<div class="toolbar"><label class="file-label" for="video-file" tabindex="0">Choose video</label><input id="video-file" type="file" accept="video/*,.mkv"><button id="analyze" disabled>Analyze video</button><span id="file-info" class="muted">MP4, MOV, AVI, WebM or MKV · up to 250 MB</span></div><p id="message" role="status" aria-live="polite">Connecting…</p>
+<div class="hero"><section class="panel"><div id="video-placeholder" class="video-placeholder"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="6" width="34" height="28" rx="6"/><path d="m17 14 10 6-10 6z"/></svg><div>Choose a video to get started</div><div class="muted">A clip with a clearly visible face works best.</div></div><div id="video-stage" class="video-stage" hidden><video id="player" controls controlslist="nofullscreen" playsinline hidden></video><canvas id="motion-heatmap" aria-hidden="true" hidden></canvas><button id="video-expand" class="video-expand" type="button" aria-label="Full screen with motion overlay">Full screen</button></div><div class="caption"><span id="video-name">Video preview</span><span id="playback-time"></span></div><p id="playback-status" class="muted" role="status" hidden></p><p id="motion-review-note" class="motion-review-note" role="status" hidden></p><div id="motion-controls" class="motion-controls" hidden><div class="motion-toolbar"><label class="motion-switch"><input id="motion-toggle" type="checkbox" checked>Motion heatmap</label><select id="motion-filter" aria-label="Motion check to highlight"><option value="all">All visual highlights</option></select><div class="motion-nav"><button id="motion-previous" type="button" aria-label="Previous flagged motion moment">← Previous</button><button id="motion-next" type="button" aria-label="Next flagged motion moment">Next →</button></div></div><p id="motion-now" class="motion-now" role="status"></p><p class="motion-help"><span class="heat-key" aria-hidden="true"></span>Boundary and expression colors show measured movement during flagged windows.</p></div></section>
+<section id="assessment" class="panel assessment"><div class="assessment-inner"><div class="eyebrow">Video assessment</div><div id="outcome-icon" class="outcome-icon" aria-hidden="true">◎</div><h1 id="prediction">Your result<br>will appear here</h1><p id="description" class="description">We'll check the visible face in sampled moments and show you where to look more closely.</p><p id="model-score" class="model-score" hidden></p><span id="status-pill" class="status-pill">Waiting for a video</span></div></section></div>
+<div id="result" hidden><button id="recheck-video" type="button">Recheck video</button><section id="timeline" class="timeline"><h2>Moments to review</h2><p class="muted">Drag the playhead or scroll the timeline to explore the video. Gold marks show flagged face samples; violet sections show motion flags. Scrub to see which checks flagged each moment.</p><div class="chart-wrap"><svg id="chart" viewBox="0 0 1000 200" role="group" aria-label="Face appearance scores and motion review windows"><g id="chart-content"></g><line id="playhead" x1="0" x2="0" y1="0" y2="200" stroke="#d2c8b5" stroke-dasharray="5 5" opacity=".65"/></svg><div class="chart-labels"><span>00:00</span><span id="chart-middle"></span><span id="chart-end"></span></div></div><div class="timeline-legend"><span><i class="spatial-key" aria-hidden="true"></i>Face appearance</span><span><i class="motion-key" aria-hidden="true"></i>Motion checks</span></div><div class="scrubber-scroll" id="scrubber-scroll"><div class="scrubber-track" id="scrubber-track"><div class="scrubber-highlights" id="scrubber-highlights" aria-hidden="true"></div><input id="scrubber" type="range" min="0" step="0.01" value="0" aria-label="Video timeline" aria-describedby="timeline-reasons"></div></div><p id="selected-sample" role="status" class="muted">Scrub the timeline to inspect a moment.</p><div id="timeline-reasons" class="timeline-reasons" role="status" aria-live="polite"></div></section>
+<h2>What was checked</h2><div class="evidence"><div class="evidence-card available"><div class="name">Face appearance · Spatial</div><div id="spatial-status" class="value">Checked</div><div class="rule"></div><p class="evidence-description">Individual facial images</p></div><div id="temporal-card" class="evidence-card unavailable"><div class="name">Changes over time · Temporal</div><div id="temporal-status" class="value">Not available</div><div class="rule"></div><p class="evidence-description">Ordered samples of the same face</p></div><div id="frequency-card" class="evidence-card unavailable"><div class="name">Image patterns · Frequency</div><div id="frequency-status" class="value">Not available</div><div class="rule"></div><p class="evidence-description">Face texture and frequency patterns</p></div><div id="motion-card" class="evidence-card unavailable"><div class="name">Facial movement · Motion</div><div id="motion-status" class="value">Not available</div><div class="rule"></div><p class="evidence-description">Blinking, expressions and movement</p></div></div>
+<details id="motion-score-summary" class="motion-score-summary" open hidden><summary>Motion check scores</summary><p class="score-note">Whole-video model scores. Select a timestamp to review that check in the video.</p><table class="motion-scores"><thead><tr><th scope="col">Check</th><th scope="col">Model score</th><th scope="col">Video flag</th><th scope="col">Flagged moments</th></tr></thead><tbody id="motion-score-rows"></tbody></table></details><div class="bottom"><p class="muted">Automated assessments can be wrong. This result is not proof that a video is genuine or manipulated.</p></div>
+<details><summary>Technical details</summary><div class="technical"><div class="facts"><div><b id="valid-frames"></b>usable sampled frames</div><div><b id="duration"></b>duration</div><div><b id="resolution"></b>resolution</div></div><ul id="warnings"></ul></div></details></div><footer>FakeOut · Explore the evidence behind the assessment</footer>
+</main><script src="/motion-overlay.js"></script><script src="/fusion-view.js"></script><script src="/playback.js"></script><script>
+const $=id=>document.getElementById(id);let ready=false,file=null,currentData=null;const ns='http://www.w3.org/2000/svg';
+const playback=new VideoPlayback($('player'),$('playback-status'));
+const heatmap=new MotionHeatmap($('player'));
+function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error)}
+const unavailableMessage='Video analysis is currently unavailable.';
+function seconds(v){return Number(v).toFixed(1)+' s'}function clock(v){const s=Math.max(0,Math.floor(v));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function element(name,attrs){const el=document.createElementNS(ns,name);for(const [key,value]of Object.entries(attrs))el.setAttribute(key,String(value));return el}
+function renderSpatialChart(data){const group=$('chart-content');group.replaceChildren();const duration=Math.max(data.video_metadata.duration,.001);const width=1000,height=185;for(const y of [40,100,160])group.append(element('line',{x1:0,x2:1000,y1:y,y2:y,stroke:'#34322e','stroke-dasharray':'7 10'}));let segment=[];function draw(){if(!segment.length)return;const line=segment.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ');const area=line+' L'+segment[segment.length-1][0]+' '+height+' L'+segment[0][0]+' '+height+' Z';group.append(element('path',{d:area,fill:'#c38b37',opacity:.18}));group.append(element('path',{d:line,fill:'none',stroke:'#dfa347','stroke-width':3,'stroke-linejoin':'round'}));segment=[]}for(const frame of data.frames){if(frame.spatial_score===null){draw();continue}segment.push([frame.timestamp_seconds_estimated/duration*width,height-frame.spatial_score*165])}draw();for(const frame of data.frames){if(frame.spatial_score===null)continue;const point=element('circle',{cx:frame.timestamp_seconds_estimated/duration*width,cy:height-frame.spatial_score*165,r:4,fill:frame.spatial_score>=data.decision_threshold?'#f5b352':'#a99a7d'});const title=element('title',{});title.textContent=clock(frame.timestamp_seconds_estimated)+' · '+(frame.spatial_score>=data.decision_threshold?'Flagged for review':'No flag');point.append(title);group.append(point)}$('chart-middle').textContent=clock(duration/2);$('chart-end').textContent=clock(duration)}
+function motionChecks(data){return MotionReview.visibleChecks(data.branches?.motion?.classifiers)}
+function reviewMotionWindow(check,window){
+  const time=MotionReview.reviewStart(heatmap.samples,check.key,window);
+  $('player').currentTime=time;heatmap.focusCheck(check.key);updateTimeline(time);
+  const note=$('motion-review-note');note.hidden=false;
+  note.textContent=check.name+' · Flagged window '+seconds(window.start_seconds)+'–'+seconds(window.end_seconds);
+  $('player').scrollIntoView({behavior:'smooth',block:'center'});
+  $('player').focus({preventScroll:true});
+}
+function renderMotionScores(data){
+  const checks=motionChecks(data),body=$('motion-score-rows');
+  body.replaceChildren();$('motion-score-summary').hidden=!checks.length;
+  for(const check of checks){
+    const row=document.createElement('tr');row.className=check.flagged?'flagged':'';
+    for(const text of [check.name,(check.score*100).toFixed(1)+'%',check.flagged?'Flagged':'No flag']){
+      const cell=document.createElement('td');cell.textContent=text;row.append(cell);
+    }
+    const moments=document.createElement('td'),links=document.createElement('div');links.className='check-times';
+    const windows=MotionReview.flaggedWindows(check,data.video_metadata.duration);
+    const buttonFor=window=>{
+      const button=document.createElement('button');button.type='button';button.className='check-time';
+      button.textContent=clock(window.start_seconds);
+      const label=check.name+' · '+seconds(window.start_seconds)+'–'+seconds(window.end_seconds);
+      button.title=label;button.setAttribute('aria-label','Review '+label);
+      button.onclick=()=>reviewMotionWindow(check,window);return button;
+    };
+    windows.slice(0,2).forEach(window=>links.append(buttonFor(window)));
+    if(windows.length>2){
+      const more=document.createElement('details');more.className='more-times';
+      const summary=document.createElement('summary');summary.textContent='+'+(windows.length-2)+' more';more.append(summary);
+      const extra=document.createElement('div');extra.className='check-times';
+      windows.slice(2).forEach(window=>extra.append(buttonFor(window)));more.append(extra);links.append(more);
+    }
+    if(!windows.length){const text=document.createElement('span');text.className='no-moments';text.textContent='No flagged windows';links.append(text);}
+    moments.append(links);row.append(moments);body.append(row);
+  }
+}
+function showTimelineReasons(time,frame){
+  const items=[],data=currentData;
+  if(frame&&frame.spatial_score!==null&&frame.spatial_score>=data.decision_threshold&&Math.abs(frame.timestamp_seconds_estimated-time)<=data.sampling_interval_seconds/2){
+    items.push(['Face appearance','Flagged sample at '+seconds(frame.timestamp_seconds_estimated)]);
+  }
+  const active=MotionReview.activeChecks(motionChecks(data),time);
+  if(active.length)items.push(['Motion checks',active.map(c=>c.name).join(' · ')]);
+  const output=$('timeline-reasons');output.replaceChildren();
+  for(const [label,text]of items){
+    const p=document.createElement('p'),strong=document.createElement('span');strong.className='reason-label';strong.textContent=label+':';
+    p.append(strong,document.createTextNode(text));output.append(p);
+  }
+  if(!items.length)output.textContent='No flagged checks at this moment.';
+}
+function renderChart(data){
+  renderSpatialChart(data);
+  const checks=motionChecks(data),duration=Math.max(data.video_metadata.duration,.001);
+  for(const point of $('chart-content').querySelectorAll('circle')){
+    const title=point.querySelector('title'),time=Number(point.getAttribute('cx'))/1000*duration;
+    const active=MotionReview.activeChecks(checks,time);
+    title.textContent=title.textContent.replace('Flagged for review','Face appearance flagged').replace('No flag','No face-appearance flag');
+    if(active.length)title.textContent+=' · Motion: '+active.map(c=>c.name).join(', ');
+  }
+  for(const segment of MotionReview.motionSegments(checks)){
+    const start=Math.max(0,segment.start),end=Math.min(duration,segment.end);if(end<=start)continue;
+    const label='Motion: '+segment.names.join(', ')+' · '+seconds(start)+'–'+seconds(end);
+    const band=element('rect',{x:start/duration*1000,y:187,width:Math.max(1,(end-start)/duration*1000),height:10,fill:'#b6a0ef',class:'motion-flag',tabindex:0,role:'button','aria-label':label});
+    const title=element('title',{});title.textContent=label;band.append(title);
+    const seek=()=>{$('player').currentTime=start;updateTimeline(start)};
+    band.onclick=seek;band.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();seek()}};
+    $('chart-content').append(band);
+  }
+}
+function updateTimeline(time){
+  const duration=currentData.video_metadata.duration;
+  const position=Math.min(1000,time/Math.max(.001,duration)*1000);
+  $('playhead').setAttribute('x1',position);
+  $('playhead').setAttribute('x2',position);
+  const scrubber=$('scrubber');
+  scrubber.value=time;
+  scrubber.setAttribute('aria-valuetext',seconds(time));
+  const frames=currentData.frames;
+  let lo=0,hi=frames.length;
+  while(lo<hi){
+    const mid=(lo+hi)>>>1;
+    if(frames[mid].timestamp_seconds_estimated<time)lo=mid+1;
+    else hi=mid;
+  }
+  const candidates=[frames[lo-1],frames[lo]].filter(Boolean);
+  const frame=candidates.reduce((closest,item)=>
+    Math.abs(item.timestamp_seconds_estimated-time)<Math.abs(closest.timestamp_seconds_estimated-time)?item:closest, candidates[0]);
+  let detail='No sampled frame at this moment.';
+  if(frame&&Math.abs(frame.timestamp_seconds_estimated-time)<=currentData.sampling_interval_seconds/2){
+    const label=frame.spatial_score===null?'No clear face':frame.spatial_score>=currentData.decision_threshold?'Flagged for review':'No flag';
+    detail='Nearest sample at '+seconds(frame.timestamp_seconds_estimated)+' · '+label;
+  }
+  $('selected-sample').textContent=seconds(time)+' · '+detail;
+  showTimelineReasons(time,frame);
+  const viewport=$('scrubber-scroll');
+  const x=position/1000*$('scrubber-track').clientWidth;
+  if(x<viewport.scrollLeft||x>viewport.scrollLeft+viewport.clientWidth){
+    viewport.scrollLeft=x-viewport.clientWidth/2;
+  }
+}
+function renderScrubber(data){
+  const duration=data.video_metadata.duration;
+  $('scrubber').max=duration;
+  $('scrubber-track').style.width=Math.ceil(duration*18)+'px';
+  $('scrubber-scroll').scrollLeft=0;
+  const highlights=document.createDocumentFragment();
+  for(const sample of data.suspicious_samples){
+    const mark=document.createElement('span');
+    mark.className='scrubber-highlight';
+    mark.style.left=Math.min(100,sample.timestamp_seconds_estimated/Math.max(duration,.001)*100)+'%';
+    highlights.append(mark);
+  }
+  for(const segment of MotionReview.motionSegments(motionChecks(data))){
+    const start=Math.max(0,segment.start),end=Math.min(duration,segment.end);if(end<=start)continue;
+    const mark=document.createElement('span');mark.className='motion-range';mark.style.left=start/Math.max(duration,.001)*100+'%';
+    mark.style.width=(end-start)/Math.max(duration,.001)*100+'%';highlights.append(mark);
+  }
+  $('scrubber-highlights').replaceChildren(highlights);
+  updateTimeline($('player').currentTime);
+}
+$('scrubber').oninput=()=>{
+  const time=$('scrubber').valueAsNumber;
+  $('player').currentTime=time;
+  updateTimeline(time);
+};
+function render(data,id){
+const original=data;
+data=original.recheck?.result||original;
+currentData=data;
+const motion=data.branches.motion;
+const hasMotion=motion?.status==='complete';
+$('motion-card').classList.toggle('available',hasMotion);
+$('motion-card').classList.toggle('unavailable',!hasMotion);
+$('motion-status').textContent=hasMotion?(motion.score*100).toFixed(1)+'% visual motion score':motion?.status==='insufficient_evidence'?'Insufficient evidence':'Not available';
+heatmap.setData(motion,original.motion_overlay);
+renderMotionScores(data);
+const frequency=data.branches.frequency;
+const hasFrequency=frequency?.status==='complete';
+$('frequency-card').classList.toggle('available',hasFrequency);
+$('frequency-card').classList.toggle('unavailable',!hasFrequency);
+$('frequency-status').textContent=hasFrequency?(frequency.score*100).toFixed(1)+'% frequency score':frequency?.status==='insufficient_evidence'?'Insufficient evidence':'Not available';
+const temporal=data.branches.temporal;
+const hasTemporal=temporal.status==='complete';
+$('temporal-card').classList.toggle('available',hasTemporal);
+$('temporal-card').classList.toggle('unavailable',!hasTemporal);
+$('temporal-status').textContent=hasTemporal?(temporal.score*100).toFixed(1)+'% temporal score':temporal.status==='insufficient_evidence'?'Insufficient evidence':'Not available';
+const overall=FusionView.assessment(data);$('result').hidden=false;$('assessment').className='panel assessment '+overall.prediction;let title,description,icon,pill;if(overall.prediction==='manipulated'){title='Possible manipulation';description='The combined checks flagged possible manipulation. Review the highlighted moments below.';icon='!';pill='Closer review recommended'}else if(overall.prediction==='authentic'){title='No manipulation flagged';description='The combined checks did not flag manipulation. You can still inspect the checked moments below.';icon='✓';pill='No video-level flag'}else if(overall.uncertain){title='Uncertain result';description='The checks do not agree strongly enough for a clear assessment. Review the highlighted moments below.';icon='—';pill='Review recommended'}else{title='Unable to assess';description=overall.combined?'There was not enough usable evidence to assess this video.':data.processing_status==='pilot_unvalidated'?'An assessment is not available for this video.':data.processing_status==='insufficient_evidence'?'A face was detected in '+data.valid_frames+' of '+data.frames.length+' sampled frames. Analysis needs at least '+data.minimum_valid_frames+' usable samples. Try a longer clip.':'No clear face was detected in the sampled frames.';icon='—';pill='Not enough usable evidence'}$('prediction').textContent=title;$('description').textContent=description;$('outcome-icon').textContent=icon;$('status-pill').textContent=pill;$('valid-frames').textContent=data.valid_frames;$('duration').textContent=seconds(data.video_metadata.duration);$('resolution').textContent=data.video_metadata.width+' × '+data.video_metadata.height;const spatialValue=data.branches?.spatial?.score??data.spatial_score;$('spatial-status').textContent=Number.isFinite(spatialValue)?(spatialValue*100).toFixed(1)+'% spatial score':'Insufficient evidence';const score=$('model-score');score.hidden=overall.score===null;score.textContent=score.hidden?'':(overall.score*100).toFixed(1)+'% '+overall.label;renderChart(data);renderScrubber(data);$('warnings').replaceChildren();for(const warning of data.warnings.slice(0,2)){const li=document.createElement('li');li.textContent=warning;$('warnings').append(li)}message(original.recheck?.status==='complete'?'Analysis complete. The video was rechecked using different sampled moments.':'Analysis complete. Explore the checked moments below.');
+}
+$('player').ontimeupdate=()=>{
+  const time=$('player').currentTime;
+  $('playback-time').textContent=clock(time);
+  if(currentData)updateTimeline(time);
+};
+$('video-file').onchange=()=>{recheckIndex=0;file=$('video-file').files[0]||null;currentData=null;heatmap.clear();$('motion-review-note').hidden=true;$('model-score').hidden=true;$('result').hidden=true;$('assessment').className='panel assessment';$('prediction').textContent='Ready to check';$('description').textContent='Start the analysis to inspect the visible facial images in your video.';$('outcome-icon').textContent='◎';$('status-pill').textContent='Waiting for analysis';playback.select(file);$('video-stage').hidden=!file;if(file){$('player').hidden=false;$('video-placeholder').hidden=true;$('video-name').textContent=file.name;$('file-info').textContent=(file.size/1024/1024).toFixed(1)+' MB';if(ready)message('Video selected. Start when you are ready.')}else{$('player').hidden=true;$('video-placeholder').hidden=false}$('analyze').disabled=!ready||!file};
+let recheckRequested=false;
+let recheckIndex=0;
+$('recheck-video').onclick=()=>{recheckIndex+=1;recheckRequested=true;$('analyze').click()};
+$('analyze').onclick=async()=>{currentData=null;heatmap.clear();$('motion-review-note').hidden=true;$('model-score').hidden=true;$('analyze').disabled=true;$('video-file').disabled=true;$('result').hidden=true;$('prediction').textContent='Checking your video';$('description').textContent='Finding visible faces and examining sampled moments…';$('status-pill').textContent='Analysis in progress';message('Uploading video…');try{const response=await fetch('/api/analyze?'+new URLSearchParams({
+filename:file.name,
+
+recheck:String(recheckRequested),'recheck-index':String(Math.max(1,recheckIndex))
+}),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:file});const job=await response.json();if(!response.ok)throw new Error(job.error);message('Checking the facial images in your video…');while(true){await new Promise(resolve=>setTimeout(resolve,1000));const response=await fetch('/api/jobs/'+job.id);const status=await response.json();if(!response.ok)throw new Error(status.error);if(status.status==='failed')throw new Error(status.error);if(status.status==='complete'){render(status.result,job.id);break}}}catch(error){$('prediction').textContent='Unable to analyze';$('description').textContent='Please try a readable video file.';$('status-pill').textContent='Analysis did not finish';message(error.message||'Analysis could not finish.',true)}finally{$('analyze').disabled=!file||!ready;$('video-file').disabled=false;recheckRequested=false}};
+if(location.protocol==='file:'){
+  location.replace('http://127.0.0.1:8765/');
+}else{
+  fetch('/api/health').then(async response=>{
+    const health=await response.json().catch(()=>null);
+    if(!response.ok||health?.status!=='ready'){
+      message(unavailableMessage,true);
+      return;
+    }
+    ready=true;
+    message(file?'Video selected. Start when you are ready.':'Ready. Choose a video to begin.');
+    $('analyze').disabled=!file;
+  }).catch(()=>message(unavailableMessage,true));
+}
+</script></body></html>

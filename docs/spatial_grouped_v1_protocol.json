@@ -1,0 +1,259 @@
+{
+  "experiment_id": "spatial_grouped_v1",
+  "dataset": "FF++",
+  "manipulation": "Deepfakes",
+  "compression": "c23",
+  "selection_seed": 42,
+  "split_seed": 42,
+  "training_seed": 42,
+  "source_pairs": [
+    [
+      "370",
+      "483"
+    ],
+    [
+      "000",
+      "003"
+    ],
+    [
+      "556",
+      "588"
+    ],
+    [
+      "317",
+      "359"
+    ],
+    [
+      "189",
+      "200"
+    ],
+    [
+      "817",
+      "827"
+    ],
+    [
+      "923",
+      "023"
+    ],
+    [
+      "489",
+      "022"
+    ],
+    [
+      "251",
+      "375"
+    ],
+    [
+      "357",
+      "432"
+    ],
+    [
+      "715",
+      "721"
+    ],
+    [
+      "577",
+      "593"
+    ],
+    [
+      "665",
+      "679"
+    ],
+    [
+      "319",
+      "352"
+    ],
+    [
+      "398",
+      "457"
+    ],
+    [
+      "611",
+      "760"
+    ],
+    [
+      "091",
+      "116"
+    ],
+    [
+      "739",
+      "865"
+    ],
+    [
+      "050",
+      "059"
+    ],
+    [
+      "797",
+      "844"
+    ],
+    [
+      "931",
+      "936"
+    ],
+    [
+      "983",
+      "113"
+    ],
+    [
+      "486",
+      "680"
+    ],
+    [
+      "743",
+      "750"
+    ],
+    [
+      "252",
+      "266"
+    ],
+    [
+      "137",
+      "165"
+    ],
+    [
+      "382",
+      "409"
+    ],
+    [
+      "684",
+      "717"
+    ],
+    [
+      "566",
+      "617"
+    ],
+    [
+      "477",
+      "487"
+    ],
+    [
+      "425",
+      "485"
+    ],
+    [
+      "748",
+      "355"
+    ],
+    [
+      "463",
+      "464"
+    ],
+    [
+      "896",
+      "128"
+    ],
+    [
+      "343",
+      "363"
+    ],
+    [
+      "159",
+      "175"
+    ],
+    [
+      "403",
+      "497"
+    ],
+    [
+      "661",
+      "670"
+    ],
+    [
+      "366",
+      "473"
+    ],
+    [
+      "061",
+      "080"
+    ]
+  ],
+  "excluded_prior_sources": [
+    "585",
+    "599",
+    "469",
+    "481"
+  ],
+  "data_audit": {
+    "passed": true,
+    "split_counts": {
+      "train": {
+        "videos": 96,
+        "groups": 24,
+        "video_class_counts": {
+          "1": 48,
+          "0": 48
+        },
+        "crops": 1664,
+        "crop_class_counts": {
+          "1": 832,
+          "0": 832
+        }
+      },
+      "val": {
+        "videos": 32,
+        "groups": 8,
+        "video_class_counts": {
+          "1": 16,
+          "0": 16
+        },
+        "crops": 644,
+        "crop_class_counts": {
+          "1": 322,
+          "0": 322
+        }
+      },
+      "test": {
+        "videos": 32,
+        "groups": 8,
+        "video_class_counts": {
+          "1": 16,
+          "0": 16
+        },
+        "crops": 554,
+        "crop_class_counts": {
+          "1": 277,
+          "0": 277
+        }
+      }
+    },
+    "total_crops": 2862,
+    "videos_without_crops": [],
+    "sampled_frames_total": 2862,
+    "sampled_frames_without_detections": 0,
+    "all_selected_crop_hashes_and_images_checked": true,
+    "all_videos_sampled_to_expected_end": true,
+    "prior_pilot_sources_excluded": true,
+    "original_manipulated_video_geometry_matches": true,
+    "fps_mismatches": [
+      {
+        "video_id": "Deepfakes:739_865",
+        "manipulated_fps": 50.0,
+        "original_fps": 60.0
+      },
+      {
+        "video_id": "Deepfakes:865_739",
+        "manipulated_fps": 60.0,
+        "original_fps": 50.0
+      }
+    ]
+  },
+  "sampling_interval_seconds": 1,
+  "detection_threshold": 0.85,
+  "detection_input_max_side": 640,
+  "face_selection": "largest valid face per sampled frame, cropped at source resolution",
+  "architecture": "ImageNet ResNet18 frozen encoder + binary linear head",
+  "training": {
+    "epochs": 60,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "device": "cpu",
+    "threads": 2
+  },
+  "checkpoint_selection": "lowest validation BCE",
+  "decision_threshold": 0.5,
+  "split_protocol": "Custom source-group 60/20/20 split; not official FF++ benchmark splits.",
+  "test_policy": "Reserved until checkpoint selection is complete; no test-driven hyperparameter tuning."
+}

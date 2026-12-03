@@ -1,0 +1,102 @@
+{
+  "status": "settings_locked_before_fresh_images_downloaded",
+  "threshold_rule": "Maximize validation video accuracy; ties: fewer false positives, closest threshold to 0.5, lower threshold.",
+  "model_rule": "Validation accuracy, then fewer false positives, then higher validation ROC-AUC, then simpler frozen baseline.",
+  "preferred_model_by_validation": "layer4_finetuned",
+  "prior_manifest_sha256": "638358eca2d9812c731c953c37c36f42b2e29a63541789dcdd2681163dda34b0",
+  "reservation_sha256": "c8b1002b861527eb69b323aeef36627c71ef0ed28dd8c127ebe031f8ef3b966e",
+  "minimum_valid_frames": 3,
+  "models": {
+    "frozen_baseline": {
+      "checkpoint_sha256": "fa7d7442ffcbcd8eb33210c8dc4017e38fd1cdd0e1124b3ee6257b86db52265a",
+      "original_checkpoint_sha256": "af59260f72fdcb47d53e87d9a4e2e560e6b37f70f88f21340c2da012088325c2",
+      "threshold": 0.3940696997907508,
+      "validation_metrics": {
+        "status": "computed",
+        "count": 32,
+        "threshold": 0.3940696997907508,
+        "accuracy": 0.875,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            12,
+            4
+          ],
+          [
+            0,
+            16
+          ]
+        ],
+        "roc_auc": 0.91796875
+      },
+      "validation_at_0_5": {
+        "status": "computed",
+        "count": 32,
+        "threshold": 0.5,
+        "accuracy": 0.84375,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            13,
+            3
+          ],
+          [
+            2,
+            14
+          ]
+        ],
+        "roc_auc": 0.91796875
+      }
+    },
+    "layer4_finetuned": {
+      "checkpoint_sha256": "934126ed65156fe3fddd5a11c7f868a3ef5fc7d23ab03622ee594cd78ee709db",
+      "original_checkpoint_sha256": "dc05b55b0a23131b2cbbcae35159c6de7c6e8fadc11d550b3960874cb4be6d0b",
+      "threshold": 0.47303171606681604,
+      "validation_metrics": {
+        "status": "computed",
+        "count": 32,
+        "threshold": 0.47303171606681604,
+        "accuracy": 0.875,
+        "precision": 0.9285714285714286,
+        "recall": 0.8125,
+        "f1": 0.8666666666666667,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            15,
+            1
+          ],
+          [
+            3,
+            13
+          ]
+        ],
+        "roc_auc": 0.9453125
+      },
+      "validation_at_0_5": {
+        "status": "computed",
+        "count": 32,
+        "threshold": 0.5,
+        "accuracy": 0.84375,
+        "precision": 0.9230769230769231,
+        "recall": 0.75,
+        "f1": 0.8275862068965517,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            15,
+            1
+          ],
+          [
+            4,
+            12
+          ]
+        ],
+        "roc_auc": 0.9453125
+      }
+    }
+  },
+  "selection_lock_sha256": "dbcf2f4c4762d8896347a8b07d61844a768ab197323cca7251a6c46d83eff050"
+}

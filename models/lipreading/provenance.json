@@ -1,0 +1,9 @@
+{
+  "source_repository": "https://github.com/mpc001/Lipreading_using_Temporal_Convolutional_Networks",
+  "upstream_commit": "0cc99fab046bd959578f2baac52e654746da4825",
+  "weights_url": "https://drive.google.com/file/d/1vqMpxZ5LzJjg50HlZdj_QFJGm2gQmDUD/view",
+  "weights_sha256": "c72c9d494ffdcb8616ce183b92393b17a8bdf1ad8b523c9ac42b0507824c214f",
+  "pretraining": "LRW visual speech recognition; no FF++ detector weights",
+  "license_file": "third_party/lipreading/LICENSE",
+  "use": "Local research prototype/comparison only"
+}

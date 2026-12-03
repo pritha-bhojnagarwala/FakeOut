@@ -1,0 +1,618 @@
+{
+  "experiment_id": "spatial_threshold_final_v1",
+  "status": "fresh_final_evaluation_completed_without_retuning",
+  "preselected_model_by_validation": "layer4_finetuned",
+  "fresh_dataset_audit": {
+    "passed": true,
+    "videos": 80,
+    "source_groups": 20,
+    "video_class_counts": {
+      "1": 40,
+      "0": 40
+    },
+    "crops": 1620,
+    "crop_class_counts": {
+      "1": 810,
+      "0": 810
+    },
+    "videos_with_fewer_than_three_crops": [],
+    "sampled_frames": 1620,
+    "frames_without_detections": 0,
+    "source_video_and_crop_overlap_with_prior_data": false,
+    "threshold_lock_unchanged": true,
+    "model_predictions_not_read_for_this_audit": true,
+    "original_manipulated_metadata_differences": []
+  },
+  "selection_lock_sha256": "dbcf2f4c4762d8896347a8b07d61844a768ab197323cca7251a6c46d83eff050",
+  "models": {
+    "frozen_baseline": {
+      "threshold": 0.3940696997907508,
+      "video_metrics": {
+        "status": "computed",
+        "count": 80,
+        "threshold": 0.3940696997907508,
+        "accuracy": 0.725,
+        "precision": 0.6875,
+        "recall": 0.825,
+        "f1": 0.75,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            25,
+            15
+          ],
+          [
+            7,
+            33
+          ]
+        ],
+        "roc_auc": 0.82375,
+        "total_input_videos": 80,
+        "classified_videos": 80,
+        "coverage": 1.0,
+        "correct_fraction_of_all_inputs": 0.725
+      },
+      "reference_at_0_5": {
+        "status": "computed",
+        "count": 80,
+        "threshold": 0.5,
+        "accuracy": 0.75,
+        "precision": 0.7631578947368421,
+        "recall": 0.725,
+        "f1": 0.7435897435897436,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            31,
+            9
+          ],
+          [
+            11,
+            29
+          ]
+        ],
+        "roc_auc": 0.82375,
+        "total_input_videos": 80,
+        "classified_videos": 80,
+        "coverage": 1.0,
+        "correct_fraction_of_all_inputs": 0.75
+      },
+      "crop_metrics": {
+        "status": "computed",
+        "count": 1620,
+        "threshold": 0.3940696997907508,
+        "accuracy": 0.6777777777777778,
+        "precision": 0.6565217391304348,
+        "recall": 0.745679012345679,
+        "f1": 0.6982658959537572,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            494,
+            316
+          ],
+          [
+            206,
+            604
+          ]
+        ],
+        "roc_auc": 0.7694589239445206
+      },
+      "unavailable_videos": [],
+      "errors": [
+        {
+          "video_id": "Deepfakes:326_501",
+          "label": 1,
+          "group_id": "source_326_501",
+          "valid_frames": 37,
+          "score": 0.1377463663449964,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:545_553",
+          "label": 1,
+          "group_id": "source_545_553",
+          "valid_frames": 15,
+          "score": 0.12455363931755224,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:551_631",
+          "label": 1,
+          "group_id": "source_551_631",
+          "valid_frames": 30,
+          "score": 0.28942090620597205,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:628_568",
+          "label": 1,
+          "group_id": "source_568_628",
+          "valid_frames": 36,
+          "score": 0.3063940521743562,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:631_551",
+          "label": 1,
+          "group_id": "source_551_631",
+          "valid_frames": 17,
+          "score": 0.29030905313351574,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:840_800",
+          "label": 1,
+          "group_id": "source_800_840",
+          "valid_frames": 28,
+          "score": 0.22865746915340424,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:895_915",
+          "label": 1,
+          "group_id": "source_895_915",
+          "valid_frames": 12,
+          "score": 0.20887014580269656,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "youtube:124",
+          "label": 0,
+          "group_id": "source_085_124",
+          "valid_frames": 13,
+          "score": 0.433377420099882,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:149",
+          "label": 0,
+          "group_id": "source_149_152",
+          "valid_frames": 15,
+          "score": 0.6685963561137517,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:227",
+          "label": 0,
+          "group_id": "source_169_227",
+          "valid_frames": 15,
+          "score": 0.7787331302960714,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:308",
+          "label": 0,
+          "group_id": "source_308_388",
+          "valid_frames": 17,
+          "score": 0.43654711763648424,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:326",
+          "label": 0,
+          "group_id": "source_326_501",
+          "valid_frames": 37,
+          "score": 0.45962975778289744,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:388",
+          "label": 0,
+          "group_id": "source_308_388",
+          "valid_frames": 22,
+          "score": 0.4135610782964663,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:417",
+          "label": 0,
+          "group_id": "source_417_496",
+          "valid_frames": 29,
+          "score": 0.536697680580205,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:455",
+          "label": 0,
+          "group_id": "source_455_471",
+          "valid_frames": 15,
+          "score": 0.496401376525561,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:496",
+          "label": 0,
+          "group_id": "source_417_496",
+          "valid_frames": 50,
+          "score": 0.45290109515190125,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:568",
+          "label": 0,
+          "group_id": "source_568_628",
+          "valid_frames": 23,
+          "score": 0.52874790650347,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:570",
+          "label": 0,
+          "group_id": "source_570_624",
+          "valid_frames": 18,
+          "score": 0.7690418793095483,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:669",
+          "label": 0,
+          "group_id": "source_669_682",
+          "valid_frames": 20,
+          "score": 0.5094782689586281,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:893",
+          "label": 0,
+          "group_id": "source_893_913",
+          "valid_frames": 18,
+          "score": 0.6555955045753055,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:930",
+          "label": 0,
+          "group_id": "source_763_930",
+          "valid_frames": 15,
+          "score": 0.8042055050532023,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:952",
+          "label": 0,
+          "group_id": "source_882_952",
+          "valid_frames": 24,
+          "score": 0.6246850981066624,
+          "status": "classified",
+          "prediction": 1
+        }
+      ],
+      "checkpoint_sha256": "fa7d7442ffcbcd8eb33210c8dc4017e38fd1cdd0e1124b3ee6257b86db52265a"
+    },
+    "layer4_finetuned": {
+      "threshold": 0.47303171606681604,
+      "video_metrics": {
+        "status": "computed",
+        "count": 80,
+        "threshold": 0.47303171606681604,
+        "accuracy": 0.8125,
+        "precision": 0.8378378378378378,
+        "recall": 0.775,
+        "f1": 0.8051948051948052,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            34,
+            6
+          ],
+          [
+            9,
+            31
+          ]
+        ],
+        "roc_auc": 0.8825000000000001,
+        "total_input_videos": 80,
+        "classified_videos": 80,
+        "coverage": 1.0,
+        "correct_fraction_of_all_inputs": 0.8125
+      },
+      "reference_at_0_5": {
+        "status": "computed",
+        "count": 80,
+        "threshold": 0.5,
+        "accuracy": 0.8125,
+        "precision": 0.8378378378378378,
+        "recall": 0.775,
+        "f1": 0.8051948051948052,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            34,
+            6
+          ],
+          [
+            9,
+            31
+          ]
+        ],
+        "roc_auc": 0.8825000000000001,
+        "total_input_videos": 80,
+        "classified_videos": 80,
+        "coverage": 1.0,
+        "correct_fraction_of_all_inputs": 0.8125
+      },
+      "crop_metrics": {
+        "status": "computed",
+        "count": 1620,
+        "threshold": 0.47303171606681604,
+        "accuracy": 0.7444444444444445,
+        "precision": 0.7675675675675676,
+        "recall": 0.7012345679012346,
+        "f1": 0.7329032258064516,
+        "confusion_matrix_true_rows_predicted_columns_0_1": [
+          [
+            638,
+            172
+          ],
+          [
+            242,
+            568
+          ]
+        ],
+        "roc_auc": 0.8293293705227862
+      },
+      "unavailable_videos": [],
+      "errors": [
+        {
+          "video_id": "Deepfakes:326_501",
+          "label": 1,
+          "group_id": "source_326_501",
+          "valid_frames": 37,
+          "score": 0.07994516382019061,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:471_455",
+          "label": 1,
+          "group_id": "source_455_471",
+          "valid_frames": 22,
+          "score": 0.2859108042479916,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:545_553",
+          "label": 1,
+          "group_id": "source_545_553",
+          "valid_frames": 15,
+          "score": 0.017615091397116582,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:551_631",
+          "label": 1,
+          "group_id": "source_551_631",
+          "valid_frames": 30,
+          "score": 0.2706352160933117,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:570_624",
+          "label": 1,
+          "group_id": "source_570_624",
+          "valid_frames": 18,
+          "score": 0.3086436493839655,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:628_568",
+          "label": 1,
+          "group_id": "source_568_628",
+          "valid_frames": 36,
+          "score": 0.21611810284149316,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:682_669",
+          "label": 1,
+          "group_id": "source_669_682",
+          "valid_frames": 39,
+          "score": 0.44297921474879753,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:840_800",
+          "label": 1,
+          "group_id": "source_800_840",
+          "valid_frames": 28,
+          "score": 0.07979312760289758,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "Deepfakes:895_915",
+          "label": 1,
+          "group_id": "source_895_915",
+          "valid_frames": 12,
+          "score": 0.3272845869263013,
+          "status": "classified",
+          "prediction": 0
+        },
+        {
+          "video_id": "youtube:149",
+          "label": 0,
+          "group_id": "source_149_152",
+          "valid_frames": 15,
+          "score": 0.6212000810851653,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:227",
+          "label": 0,
+          "group_id": "source_169_227",
+          "valid_frames": 15,
+          "score": 0.8796629349390666,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:568",
+          "label": 0,
+          "group_id": "source_568_628",
+          "valid_frames": 23,
+          "score": 0.5599633196125859,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:570",
+          "label": 0,
+          "group_id": "source_570_624",
+          "valid_frames": 18,
+          "score": 0.8478110796875424,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:893",
+          "label": 0,
+          "group_id": "source_893_913",
+          "valid_frames": 18,
+          "score": 0.8120618876483705,
+          "status": "classified",
+          "prediction": 1
+        },
+        {
+          "video_id": "youtube:930",
+          "label": 0,
+          "group_id": "source_763_930",
+          "valid_frames": 15,
+          "score": 0.8497760772705079,
+          "status": "classified",
+          "prediction": 1
+        }
+      ],
+      "checkpoint_sha256": "934126ed65156fe3fddd5a11c7f868a3ef5fc7d23ab03622ee594cd78ee709db"
+    }
+  },
+  "uncertainty": {
+    "models": {
+      "frozen_baseline": {
+        "accuracy": [
+          0.6625,
+          0.7875
+        ],
+        "roc_auc": [
+          0.7562500000000001,
+          0.885625
+        ]
+      },
+      "layer4_finetuned": {
+        "accuracy": [
+          0.75,
+          0.875
+        ],
+        "roc_auc": [
+          0.831875,
+          0.935640625
+        ]
+      }
+    },
+    "paired_accuracy_difference_finetuned_minus_frozen": [
+      0.012499999999999956,
+      0.1625000000000001
+    ],
+    "source_group_clusters": 20,
+    "resamples": 2000,
+    "seed": 42,
+    "note": "Approximate paired source-group bootstrap intervals for this selected subset, not universal performance guarantees."
+  },
+  "same_cohort_comparison": {
+    "same_fresh_cohort_video_count": 80,
+    "reference_threshold": 0.5,
+    "accuracy_at_0_5": {
+      "frozen_baseline": 0.75,
+      "layer4_finetuned": 0.8125
+    },
+    "accuracy_at_validation_selected_threshold": {
+      "frozen_baseline": 0.725,
+      "layer4_finetuned": 0.8125
+    },
+    "paired_accuracy_difference_at_fixed_0_5": 0.0625,
+    "paired_group_bootstrap_95_percent_interval_fixed_0_5_difference": [
+      0.0,
+      0.125
+    ],
+    "interpretation": "Fine-tuning has a higher point estimate on the same cohort. Validation threshold tuning does not improve fresh accuracy; it worsens frozen accuracy and leaves fine-tuned accuracy unchanged.",
+    "no_retuning_after_final_results": true
+  },
+  "functional_verification": {
+    "passed": true,
+    "checks": [
+      {
+        "model": "frozen_baseline",
+        "video_id": "youtube:417",
+        "passed": true,
+        "score": 0.5366976713312084,
+        "decision_threshold": 0.3940696997907508
+      },
+      {
+        "model": "frozen_baseline",
+        "video_id": "Deepfakes:417_496",
+        "passed": true,
+        "score": 0.825148411865892,
+        "decision_threshold": 0.3940696997907508
+      },
+      {
+        "model": "frozen_baseline",
+        "case": "no_faces",
+        "passed": true
+      },
+      {
+        "model": "layer4_finetuned",
+        "video_id": "youtube:417",
+        "passed": true,
+        "score": 0.12553148140231596,
+        "decision_threshold": 0.47303171606681604
+      },
+      {
+        "model": "layer4_finetuned",
+        "video_id": "Deepfakes:417_496",
+        "passed": true,
+        "score": 0.9944382063273726,
+        "decision_threshold": 0.47303171606681604
+      },
+      {
+        "model": "layer4_finetuned",
+        "case": "no_faces",
+        "passed": true
+      }
+    ],
+    "selection_and_weights_unchanged": true,
+    "automated_tests_passed": 37
+  },
+  "automated_tests": {
+    "passed": 37,
+    "failed": 0
+  },
+  "limitations": [
+    "Custom source-group Deepfakes/c23 subset, not official FF++ benchmark splits.",
+    "Scores remain uncalibrated; thresholds were optimized on only 32 validation videos.",
+    "Source-ID separation is verified; identity-disjointness across different IDs is not established.",
+    "Largest-face selection assumes the manipulated subject is primary; no tracking or multi-person aggregation."
+  ]
+}

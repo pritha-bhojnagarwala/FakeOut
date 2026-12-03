@@ -1,0 +1,3 @@
+# Additional dependency for the frozen CLIP comparisons in experiments_v6.
+-r requirements-mac.txt
+open_clip_torch==3.3.0

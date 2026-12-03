@@ -1,0 +1,42 @@
+{
+  "experiment_id": "spatial_finetune_layer4_v1",
+  "comparison": "Change only encoder layer4 trainability; keep dataset/preprocessing/augmentation fixed.",
+  "manifest_sha256": "638358eca2d9812c731c953c37c36f42b2e29a63541789dcdd2681163dda34b0",
+  "parent_checkpoint_sha256": "af59260f72fdcb47d53e87d9a4e2e560e6b37f70f88f21340c2da012088325c2",
+  "parent_epoch": 33,
+  "seed": 42,
+  "max_epochs": 10,
+  "patience": 3,
+  "batch_size": 16,
+  "encoder_learning_rate": 1e-05,
+  "head_learning_rate": 0.0001,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "batchnorm_running_statistics": "fixed",
+  "augmentation": "none",
+  "device": "cpu",
+  "threads": 2,
+  "selection": "lowest validation BCE including unchanged baseline at epoch 0",
+  "baseline_validation": {
+    "status": "computed",
+    "count": 32,
+    "threshold": 0.5,
+    "accuracy": 0.84375,
+    "precision": 0.8235294117647058,
+    "recall": 0.875,
+    "f1": 0.8484848484848485,
+    "confusion_matrix_true_rows_predicted_columns_0_1": [
+      [
+        13,
+        3
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "roc_auc": 0.91796875
+  },
+  "test_policy": "Do not evaluate the previously examined test set; fresh final source-group test remains pending.",
+  "cache": "Frozen stem through layer3 only. Layer4 and head are recomputed with gradients each batch."
+}

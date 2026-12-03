@@ -1,0 +1,2 @@
+# The model archive is stored in LFS, never as a large ordinary Git blob.
+release-assets/*.zip filter=lfs diff=lfs merge=lfs -text

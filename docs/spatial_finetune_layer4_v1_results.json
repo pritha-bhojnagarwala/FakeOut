@@ -1,0 +1,194 @@
+{
+  "experiment_id": "spatial_finetune_layer4_v1",
+  "status": "completed_validation_only",
+  "selected_finetune_epoch": 2,
+  "completed_epochs": 5,
+  "baseline_validation": {
+    "crop_bce": 0.5040462207720147,
+    "video_metrics": {
+      "status": "computed",
+      "count": 32,
+      "threshold": 0.5,
+      "accuracy": 0.84375,
+      "precision": 0.8235294117647058,
+      "recall": 0.875,
+      "f1": 0.8484848484848485,
+      "confusion_matrix_true_rows_predicted_columns_0_1": [
+        [
+          13,
+          3
+        ],
+        [
+          2,
+          14
+        ]
+      ],
+      "roc_auc": 0.91796875
+    }
+  },
+  "candidate_validation": {
+    "crop_bce": 0.4000150946356495,
+    "video_metrics": {
+      "status": "computed",
+      "count": 32,
+      "threshold": 0.5,
+      "accuracy": 0.84375,
+      "precision": 0.9230769230769231,
+      "recall": 0.75,
+      "f1": 0.8275862068965517,
+      "confusion_matrix_true_rows_predicted_columns_0_1": [
+        [
+          15,
+          1
+        ],
+        [
+          4,
+          12
+        ]
+      ],
+      "roc_auc": 0.9453125
+    }
+  },
+  "accuracy_improved": false,
+  "bce_improved": true,
+  "test": {
+    "status": "not_evaluated",
+    "reason": "Previously seen test set excluded from this model-selection experiment; fresh final test pending."
+  },
+  "config": {
+    "seed": 42,
+    "device": "cpu",
+    "threads": 2,
+    "epochs": 10,
+    "batch_size": 16,
+    "learning_rate": null,
+    "weight_decay": 0.0001,
+    "positive_class_weight": 1.0,
+    "manifest_sha256": "638358eca2d9812c731c953c37c36f42b2e29a63541789dcdd2681163dda34b0",
+    "pretrained_weights": "torchvision ResNet18 IMAGENET1K_V1",
+    "frozen_encoder": false,
+    "augmentation": "none",
+    "trainable_parameters": 8394241,
+    "total_parameters": 11177025,
+    "pretrained_weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "input_size": 224,
+    "score_calibration": "uncalibrated",
+    "split_counts": {
+      "train": {
+        "videos": 96,
+        "source_groups": 24,
+        "crops": 1664,
+        "class_crop_counts": {
+          "0": 832,
+          "1": 832
+        }
+      },
+      "val": {
+        "videos": 32,
+        "source_groups": 8,
+        "crops": 644,
+        "class_crop_counts": {
+          "0": 322,
+          "1": 322
+        }
+      },
+      "test": {
+        "videos": 32,
+        "source_groups": 8,
+        "crops": 554,
+        "class_crop_counts": {
+          "0": 277,
+          "1": 277
+        }
+      }
+    },
+    "source_sha256": {
+      "finetune_spatial.py": "ed3c762fc765b073f53dbc4b7c353506c816dbfc990129f5a621874eb3d56f24",
+      "spatial.py": "52d9db99adb4dc380488414352deb45fa71075f274099322edcff635bb64c8e8",
+      "spatial_data.py": "2d4346e30e78ee8b3b4c5b46871770cb10fa7721ccae3530543cc52439f3e001",
+      "video_utils.py": "2cdec8b1e2ddab15e1d135082044bea364d3248960d5910647a9a9776414f1bc"
+    },
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "numpy": "2.4.6"
+    },
+    "frozen_prefix": "stem through layer3",
+    "trainable_encoder": "layer4 only; all BatchNorm running statistics frozen",
+    "encoder_lr": 1e-05,
+    "head_lr": 0.0001,
+    "patience": 3,
+    "parent_checkpoint_sha256": "af59260f72fdcb47d53e87d9a4e2e560e6b37f70f88f21340c2da012088325c2",
+    "parent_epoch": 33,
+    "test_evaluated": false
+  },
+  "sanity_checks": {
+    "passed": true,
+    "steps": 3,
+    "training_crops": 4,
+    "initial_bce": 0.16541054844856262,
+    "final_bce": 0.04518337920308113,
+    "training_accuracy": 1.0,
+    "layer4_weights_changed": true,
+    "frozen_prefix_unchanged": true,
+    "batchnorm_buffers_unchanged": true,
+    "diagnostic_encoder_lr": 0.0001,
+    "diagnostic_head_lr": 0.001,
+    "note": "Isolated tiny-subset fit; probe model is discarded and does not affect actual training."
+  },
+  "model_verification": {
+    "checkpoint_reload_and_cached_prefix_match": true,
+    "frozen_prefix_unchanged": true,
+    "batchnorm_buffers_unchanged": true
+  },
+  "functional_verification": {
+    "passed": true,
+    "checks": [
+      {
+        "video_id": "youtube:061",
+        "split": "val",
+        "passed": true,
+        "score": 0.1313510640590851,
+        "reference": 0.13135107190880393
+      },
+      {
+        "video_id": "Deepfakes:061_080",
+        "split": "val",
+        "passed": true,
+        "score": 0.9650340974330902,
+        "reference": 0.9650340846606663
+      },
+      {
+        "case": "no_faces",
+        "passed": true,
+        "prediction": "inconclusive"
+      }
+    ],
+    "test_split_evaluated": false,
+    "automated_tests_passed": 34
+  },
+  "automated_tests": {
+    "passed": 34,
+    "failed": 0
+  },
+  "checkpoint_sha256": "dc05b55b0a23131b2cbbcae35159c6de7c6e8fadc11d550b3960874cb4be6d0b",
+  "decision": "Keep the frozen baseline as the accuracy reference; the selected fine-tuned checkpoint improves validation ranking/loss but not accuracy or F1.",
+  "fresh_final_holdout": "20 new source pairs / 80 videos reserved as metadata only; not downloaded, inspected or scored.",
+  "limitations": [
+    "Repeated validation-set selection can overfit validation; a fresh final source-group test is still required.",
+    "Scores remain uncalibrated; only Deepfakes/c23 data were used.",
+    "Only the largest face per sampled frame is classified; there is no tracking."
+  ]
+}

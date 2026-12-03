@@ -25,4 +25,6 @@ scipy==1.17.1
 six==1.17.0
 threadpoolctl==3.7.0
 tqdm==4.70.1
-mediapipe==1.1.1
+mediapipe==1.2.3
+
+gdown==6.5.2
